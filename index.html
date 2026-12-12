@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسة أبو كبير الفنية بنات | محافظة الشرقية</title>
+    <style>
+        /* إعدادات عامة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #2d3748;
+            line-height: 1.7;
+        }
+
+        /* القائمة العلوية */
+        header {
+            background-color: #0d5c35;
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            border-bottom: 4px solid #d4af37;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-badge {
+            width: 55px;
+            height: 55px;
+            background-color: #fff;
+            color: #0d5c35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            border: 3px solid #d4af37;
+            flex-shrink: 0;
+        }
+        .brand-text h1 {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .brand-text span {
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #f6e05e;
+        }
+
+        /* الواجهة الرئيسية (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #0d5c35 0%, #083d22 100%);
+            color: #fff;
+            text-align: center;
+            padding: 75px 20px;
+        }
+        .hero h2 {
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 720px;
+            margin: 0 auto 30px;
+            color: #edf2f7;
+        }
+        .btn-gold {
+            background-color: #d4af37;
+            color: #1a202c;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        .btn-gold:hover {
+            background-color: #b7952b;
+        }
+
+        /* الحاوية والعناوين */
+        .container {
+            max-width: 1150px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.9rem;
+            margin-bottom: 35px;
+            color: #0d5c35;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #d4af37;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* بطاقة إدارة المدرسة */
+        .principal-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            border-right: 6px solid #0d5c35;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .principal-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background-color: #e6f4ea;
+            border: 4px solid #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            flex-shrink: 0;
+        }
+        .principal-info h3 {
+            color: #0d5c35;
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+        .principal-role {
+            display: inline-block;
+            background-color: #e6f4ea;
+            color: #0d5c35;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .principal-info p {
+            color: #4a5568;
+            font-size: 1.05rem;
+        }
+
+        /* شبكة الأقسام الفنية */
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .dept-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 4px solid #0d5c35;
+        }
+        .dept-card:hover {
+            transform: translateY(-5px);
+        }
+        .dept-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .dept-card h4 {
+            font-size: 1.2rem;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+        .dept-card p {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        /* الإعلانات ونموذج التواصل */
+        .two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .box h3 {
+            color: #0d5c35;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+        }
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .badge {
+            background-color: #d4af37;
+            color: #1a202c;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        form button {
+            background-color: #0d5c35;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+        form button:hover {
+            background-color: #094226;
+        }
+
+        /* التذييل (Footer) */
+        footer {
+            background-color: #1a202c;
+            color: #cbd5e0;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 4px solid #0d5c35;
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .principal-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .two-cols {
+                grid-template-columns: 1fr;
+            }
+            .hero h2 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="brand">
+            <div class="logo-badge">🎓</div>
+            <div class="brand-text">
+                <h1>مدرسة أبو كبير الفنية بنات</h1>
+                <span>مديرية التربية والتعليم بالشرقية - إدارة أبو كبير التعليمية</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#principal">إدارة المدرسة</a></li>
+                <li><a href="#departments">الأقسام الفنية</a></li>
+                <li><a href="#info">الأخبار والتواصل</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero">
+        <h2>أهلاً بكم في الموقع الرسمي لمدرسة أبو كبير الفنية بنات</h2>
+        <p>صرح تعليمي رائد يهدف إلى إعداد طالبات متميزات علمياً ومهنياً، وتأهيلهن لسوق العمل وفق أحدث معايير التعليم الفني.</p>
+        <a href="#departments" class="btn-gold">تصفح الأقسام الدراسية</a>
+    </section>
+
+    <!-- قسم مديرة المدرسة -->
+    <section class="container" id="principal">
+        <h2 class="section-title">كلمة إدارة المدرسة</h2>
+        <div class="principal-card">
+            <div class="principal-avatar">👩‍💼</div>
+            <div class="principal-info">
+                <h3>أ / سماح السيد منصور</h3>
+                <span class="principal-role">مديرة مدرسة أبو كبير الفنية بنات</span>
+                <p>
+                    "أبنائي وبناتي الطالبات، السادة أولياء الأمور، وزملائي أعضاء هيئة التدريس؛ نرحب بكم في مدرسة أبو كبير الفنية بنات. نسعى دائماً لتقديم منظومة تعليمية وتدريبية متطورة تجمع بين الانضباط المدرسي، الإتقان العملي داخل الورش والمعامل، وغرس القيم التربوية لبناء جيل قادر على المشاركة الفعالة في نهضة الوطن."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التخصصات -->
+    <section class="container" id="departments">
+        <h2 class="section-title">الأقسام والتخصصات الفنية</h2>
+        <div class="departments-grid">
+            <div class="dept-card">
+                <div class="dept-icon">🪡</div>
+                <h4>قسم الملابس الجاهزة</h4>
+                <p>تدريب عملي شامل على التصميم، رسم الباترون، والتشغيل على أحدث خطوط الإنتاج.</p>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">💻</div>
+                <h4>قسم الحاسبات وتكنولوجيا المعلومات</h4>
+                <p>تأهيل الطالبات في مجالات البرمجة، الشبكات، صيانة الحاسب، وتطبيقات التكنولوجيا.</p>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">⚡</div>
+                <h4>قسم التركيبات والمعدات الكهربية</h4>
+                <p>دراسة وتنفيذ الدوائر الكهربية وأنظمة التحكم الحديثة وفق معايير السلامة المهنية.</p>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">🧶</div>
+                <h4>قسم التريكو الآلي والزخرفة</h4>
+                <p>تنمية المهارات الفنية والحرفية الدقيقة في التصميم والزخرفة وإنتاج المنسوجات.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الإعلانات ونموذج التواصل -->
+    <section class="container" id="info">
+        <div class="two-cols">
+            <!-- الإعلانات -->
+            <div class="box">
+                <h3>📢 لوحة الإعلانات المدرسية</h3>
+                <div class="news-item">
+                    <span>انتظام الدراسة والتدريبات العملية داخل الورش الفنية لجميع الصفوف.</span>
+                    <span class="badge">هام</span>
+                </div>
+                <div class="news-item">
+                    <span>تكريم الطالبات المتفوقات والمتميزات في الأنشطة المدرسية.</span>
+                    <span class="badge">أنشطة</span>
+                </div>
+                <div class="news-item">
+                    <span>تفعيل لائحة الانضباط المدرسي والمتابعة اليومية للحضور والغياب.</span>
+                    <span class="badge">إداري</span>
+                </div>
+            </div>
+
+            <!-- نموذج تواصل -->
+            <div class="box">
+                <h3>✉️ تواصل مع إدارة المدرسة</h3>
+                <form onsubmit="event.preventDefault(); alert('تم إرسال رسالتك إلى إدارة المدرسة بنجاح!'); this.reset();">
+                    <input type="text" placeholder="اسم ولي الأمر أو الطالبة" required>
+                    <input type="tel" placeholder="رقم الهاتف للتواصل" required>
+                    <textarea rows="3" placeholder="اكتب استفسارك أو مقترحك هنا..." required></textarea>
+                    <button type="submit">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <p><strong>مدرسة أبو كبير الفنية بنات</strong> - إدارة أبو كبير التعليمية - محافظة الشرقية</p>
+        <p style="margin-top: 8px; font-size: 0.9rem;">جميع الحقوق محفوظة © 2026 | تحت إشراف مديرة المدرسة أ/ سماح السيد منصور</p>
+    </footer>
+
+</body>
+</html>سأراجع النسخة المكتملة والتأكد من اكتمال البنية والتجاوب قبل تقديم ملاحظات مفيدة.
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "D:\\Games\\index.html",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 221 to 402
+Completed with input: {
+  "path": "D:\\Games\\index.html",
+  "view_range": [
+    221,
+    402
+  ]
+}
+
+"Search" failed
+Tool execution failed: rg: regex parse error:
+    (?:TODO|FIXME|href="#"|onclick=|<img[^>]+(?!alt))
+                                             ^^^
+error: look-around, including look-ahead and look-behind, is not supported
+
+Consider enabling PCRE2 with the --pcre2 flag, which can handle backreferences
+and look-around.
+
+راجعت النسخة المكتملة في `index.html`.
+
+توجد الصفحة وبنيتها بشكل صحيح، مع أهم التحسينات المقترحة:
+
+- استبدال `href="#"` برابط رئيسي صريح أو تركه ليكون رابطًا فعليًا.
+- إظهار قائمة تنقل للموبايل بدل إخفائها بالكامل.
+- استخدام `<main>` لتغطية المحتوى الرئيسي وتحسين البنية الدلالية.
+- فصل JavaScript عن HTML واستبدال التنبيه بمحالة نجاح واضحة دون إعادة تحميل الصفحة.
+- ربط حقول النموذج بعناصر `<label>`؛ والعمل على إرسال النموذج إلى خادم حقيقي بدل محاكاة الإرسال.
+- إضافة حالات تركيز واضحة للعناصر القابلة للتفاعل.
+- توفير نص بديل لرموز الصور أو إخفاء الرموز الزخرفية عن قارئات الشاشة باستخدام `aria-hidden="true"`.
+- تحسين التباعد والهوامش على الهواتف الصغيرة، خاصةً قسم رسالة المديرة وشريط التنقل.
+- استخدام خط يدعم العربية بشكل موثوق، مثل `Cairo` أو `Tajawal`.
