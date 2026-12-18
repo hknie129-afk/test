@@ -1,1 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامح الكبير | الموقع الرسمي</title>
+    <!-- خط Cairo الرياضي العصري من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        /* المتغيرات والألوان الأساسية */
+        :root {
+            --bg-dark: #0a0f1c;
+            --bg-card: #121a2d;
+            --accent-gold: #f5c518;
+            --accent-green: #00e676;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* شريط التنقل العلوي */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 15, 28, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--text-main);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* قسم الواجهة الرئيسية (Hero Section) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 8% 60px;
+            background: radial-gradient(circle at top left, rgba(0, 230, 118, 0.12), transparent 40%),
+                        radial-gradient(circle at bottom right, rgba(245, 197, 24, 0.1), transparent 40%);
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(245, 197, 24, 0.15);
+            color: var(--accent-gold);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border: 1px solid rgba(245, 197, 24, 0.3);
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--accent-gold), #d4a308);
+            color: #000;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(245, 197, 24, 0.3);
+        }
+
+        .hero-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* يمكنك استبدال رابط الصورة هنا بصورة اللاعب الحقيقية */
+        .hero-img img {
+            width: 100%;
+            max-width: 420px;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid rgba(245, 197, 24, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .shirt-number {
+            position: absolute;
+            bottom: 20px;
+            right: 10%;
+            background: var(--accent-gold);
+            color: #000;
+            font-size: 2.5rem;
+            font-weight: 900;
+            padding: 5px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        /* تنسيق عام للأقسام */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 900;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--accent-gold);
+        }
+
+        /* قسم عن اللاعب */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .about-text h3 {
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(245, 197, 24, 0.2);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row span:first-child {
+            color: var(--text-muted);
+        }
+
+        .info-row span:last-child {
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        /* قسم الإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            padding: 35px 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-green);
+        }
+
+        .stat-box i {
+            font-size: 2.2rem;
+            color: var(--accent-green);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* قسم المسيرة الكروية */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            border-right: 3px solid var(--accent-gold);
+            padding-right: 30px;
+        }
+
+        .timeline-item {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            right: -39.5px;
+            top: 30px;
+        }
+
+        .timeline-year {
+            color: var(--accent-green);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .timeline-item h3 {
+            margin: 5px 0 10px;
+            font-size: 1.3rem;
+        }
+
+        /* قسم المعرض */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 14px;
+            height: 260px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* التذييل والتواصل */
+        footer {
+            background: #060911;
+            padding: 40px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-radius: 50%;
+            margin: 0 8px;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* التجاوب مع الهواتف */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .shirt-number {
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <header>
+        <a href="#" class="logo">سامح <span>الكبير</span></a>
+        <nav>
+            <a href="#about">عن اللاعب</a>
+            <a href="#stats">الإحصائيات</a>
+            <a href="#career">المسيرة</a>
+            <a href="#gallery">المعرض</a>
+        </nav>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="badge">لاعب كرة قدم محترف • مهاجم</span>
+            <h1>سامح <span>الكبير</span></h1>
+            <p>موهبة استثنائية تجمع بين السرعة، الدقة أمام المرمى، والرؤية الثاقبة داخل المستطيل الأخضر. كل مباراة هي فصل جديد من الشغف والتحدي.</p>
+            <a href="#career" class="btn">تعرف على مسيرتي</a>
+        </div>
+        <div class="hero-img">
+            <!-- غيّر رابط الصورة التالية بصورة سامح الحقيقية -->
+            <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=800&q=80" alt="سامح الكبير">
+            <div class="shirt-number">#10</div>
+        </div>
+    </section>
+
+    <!-- قسم عن اللاعب -->
+    <section id="about">
+        <h2 class="section-title">عن <span>اللاعب</span></h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>بداية الشغف وأسلوب اللعب</h3>
+                <p>
+                    بدأ سامح الكبير رحلته مع كرة القدم منذ سن مبكرة، ليبرز سريعاً بفضل مهاراته الفردية العالية وقدرته الكبيرة على الحسم في اللحظات الصعبة. يتميز بالتحرك الذكي بدون كرة، والتسديد المتقن من خارج منطقة الجزاء، وصناعة الفارق لزملائه داخل الملعب.
+                </p>
+            </div>
+            <div class="info-card">
+                <div class="info-row">
+                    <span>الاسم الكامل</span>
+                    <span>سامح الكبير</span>
+                </div>
+                <div class="info-row">
+                    <span>المركز</span>
+                    <span>مهاجم / صانع ألعاب</span>
+                </div>
+                <div class="info-row">
+                    <span>الرقم</span>
+                    <span>10</span>
+                </div>
+                <div class="info-row">
+                    <span>القدم المفضلة</span>
+                    <span>اليمنى</span>
+                </div>
+                <div class="info-row">
+                    <span>الطول</span>
+                    <span>180 سم</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section id="stats">
+        <h2 class="section-title">أرقام <span>وإحصائيات</span></h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <i class="fa-solid fa-shirt"></i>
+                <span class="stat-number" data-target="124">0</span>
+                <span class="stat-label">مباراة رسمية</span>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-futbol"></i>
+                <span class="stat-number" data-target="68">0</span>
+                <span class="stat-label">هدف مسجل</span>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-handshake-angle"></i>
+                <span class="stat-number" data-target="42">0</span>
+                <span class="stat-label">تمريرة حاسمة</span>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-trophy"></i>
+                <span class="stat-number" data-target="5">0</span>
+                <span class="stat-label">بطولات وألقاب</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المسيرة الكروية -->
+    <section id="career">
+        <h2 class="section-title">المسيرة <span>الكروية</span></h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-year">2024 - الآن</span>
+                <h3>الفريق الأول (النادي الحالي)</h3>
+                <p>التألق كأحد أبرز نجوم خط الهجوم والمنافسة على صدارة الهدافين مع قيادة الفريق لتحقيق نتائج مميزة.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">2021 - 2024</span>
+                <h3>مرحلة التألق والانطلاق</h3>
+                <p>المشاركة بانتظام في البطولات الكبرى وتسجيل أهداف حاسمة في المباريات النهائية.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">2018 - 2021</span>
+                <h3>البدايات وقطاع الناشئين</h3>
+                <p>تدرج في الفئات السنية ولفت الأنظار بموهبته ليتم تصعيده مبكراً إلى الفريق الأول.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المعرض -->
+    <section id="gallery">
+        <h2 class="section-title">معرض <span>الصور</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="لقطة من المباراة">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="أجواء الملعب">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80" alt="تدريبات">
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل وحسابات التواصل -->
+    <footer>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <p>© 2026 جميع الحقوق محفوظة | الموقع الرسمي للاعب سامح الكبير</p>
+    </footer>
+
+    <!-- كود JavaScript لتحريك عداد الأرقام -->
+    <script>
+        const counters = document.querySelectorAll('.stat-number');
+        let animated = false;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const step = Math.ceil(target / 40);
+                let current = 0;
+
+                const update = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.innerText = current;
+                        setTimeout(update, 30);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                update();
+            });
+        };
+
+        // تشغيل العداد عند التمرير لقسم الإحصائيات
+        window.addEventListener('scroll', () => {
+            const statsSection = document.getElementById('stats');
+            const rect = statsSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100 && !animated) {
+                animateCounters();
+                animated = true;
+            }
+        });
+    </script>
+</body>
+</html>
