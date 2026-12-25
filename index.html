@@ -3,370 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سامح احمد فتحي سعد | الموقع الرسمي للاعب رقم 7</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <title>سامحيني</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
-
-        :root {
-            --primary-red: #e61c45;
-            --primary-green: #00b875;
-            --dark-bg: #0f1115;
-            --card-bg: #1a1d24;
-            --text-light: #f5f5f5;
-            --text-muted: #a0a5b1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: var(--dark-bg);
-            color: var(--text-light);
-            line-height: 1.6;
-        }
-
-        /* شريط التنقل */
-        header {
-            background: rgba(15, 17, 21, 0.95);
-            padding: 15px 5%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            height: 100vh;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 2px solid var(--primary-red);
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--text-light);
-        }
-
-        .logo span {
-            color: var(--primary-red);
-        }
-
-        nav a {
-            color: var(--text-light);
-            text-decoration: none;
-            margin-right: 20px;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--primary-green);
-        }
-
-        /* القسم الرئيسي (Hero) */
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            padding: 60px 5%;
-            min-height: 85vh;
-            background: radial-gradient(circle at top left, rgba(230, 28, 69, 0.15), transparent 50%),
-                        radial-gradient(circle at bottom right, rgba(0, 184, 117, 0.15), transparent 50%);
-        }
-
-        .hero-text {
-            flex: 1;
-            min-width: 300px;
-            padding-left: 30px;
-        }
-
-        .number-badge {
-            display: inline-block;
-            background: linear-gradient(45deg, var(--primary-red), #ff4b6e);
-            color: white;
-            padding: 5px 18px;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 15px rgba(230, 28, 69, 0.4);
-        }
-
-        .hero-text h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 15px;
-        }
-
-        .hero-text h1 span {
-            color: var(--primary-green);
-        }
-
-        .hero-text p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-            max-width: 550px;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--primary-green);
-            color: #000;
-            padding: 12px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 800;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 184, 117, 0.4);
-        }
-
-        .hero-image {
-            flex: 1;
-            min-width: 300px;
-            display: flex;
+            flex-direction: column;
             justify-content: center;
-            position: relative;
-        }
-
-        .hero-image img {
-            width: 100%;
-            max-width: 420px;
-            border-radius: 20px;
-            border: 3px solid var(--primary-red);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .hero-image img:hover {
-            transform: scale(1.03);
-        }
-
-        /* قسم المعلومات والبطاقات */
-        .section {
-            padding: 70px 5%;
-            text-align: center;
-        }
-
-        .section-title {
-            font-size: 2.2rem;
-            font-weight: 800;
-            margin-bottom: 40px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: '';
-            width: 60%;
-            height: 4px;
-            background: var(--primary-red);
-            position: absolute;
-            bottom: -10px;
-            right: 20%;
-            border-radius: 2px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .card {
-            background: var(--card-bg);
-            padding: 30px 20px;
-            border-radius: 15px;
-            border-bottom: 4px solid var(--primary-green);
-            transition: transform 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            border-bottom-color: var(--primary-red);
-        }
-
-        .card h3 {
-            font-size: 2.5rem;
-            color: var(--primary-red);
-            font-weight: 900;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-light);
-        }
-
-        /* قسم المسيرة الكروية */
-        .clubs-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .club-box {
-            background: var(--card-bg);
-            flex: 1;
-            min-width: 260px;
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid #2d323e;
-            position: relative;
+            align-items: center;
             overflow: hidden;
+            color: #fff;
+            transition: background 1s ease;
         }
 
-        .club-box::before {
-            content: '⚽';
-            font-size: 4rem;
-            position: absolute;
-            left: -10px;
-            bottom: -15px;
-            opacity: 0.1;
+        /* عند إصلاح القلب تتغير الخلفية للون دافئ */
+        body.healed {
+            background: linear-gradient(135deg, #2b102f, #5c1632);
         }
 
-        .club-box h4 {
-            font-size: 1.5rem;
-            color: var(--primary-green);
-            margin-bottom: 10px;
-        }
-
-        /* قسم المميزات */
-        .feature-box {
-            max-width: 800px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, #1a1d24 0%, #24191e 100%);
-            padding: 40px;
-            border-radius: 20px;
-            border: 2px solid var(--primary-red);
-        }
-
-        .feature-box h3 {
-            font-size: 1.8rem;
-            color: var(--primary-green);
-            margin-bottom: 15px;
-        }
-
-        /* الفوتر */
-        footer {
-            background: #090a0d;
+        .container {
             text-align: center;
-            padding: 25px;
-            color: var(--text-muted);
-            border-top: 1px solid #1f232b;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
         }
 
-        /* التجاوب مع الموبايل */
-        @media (max-width: 768px) {
-            .hero {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding-top: 30px;
+        .heart-wrapper {
+            position: relative;
+            width: 220px;
+            height: 200px;
+            margin: 0 auto 25px;
+            transition: transform 0.5s ease;
+        }
+
+        .heart-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        /* نبض القلب بعد إصلاحه */
+        .healed .heart-wrapper {
+            animation: heartbeat 1.2s infinite ease-in-out;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.08); }
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .heart-half {
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.8s ease;
+            fill: #64748b; /* لون القلب وهو مكسور */
+        }
+
+        /* حالة الكسر: النصفان متباعدان ومائلان */
+        #left-half {
+            transform: translate(-18px, -8px) rotate(-12deg);
+            transform-origin: 110px 100px;
+        }
+
+        #right-half {
+            transform: translate(18px, 8px) rotate(12deg);
+            transform-origin: 110px 100px;
+        }
+
+        /* حالة الإصلاح: النصفان يلتحمان ويتغير اللون للأحمر */
+        .healed #left-half,
+        .healed #right-half {
+            transform: translate(0, 0) rotate(0deg);
+            fill: #e11d48;
+            filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.7));
+        }
+
+        .hint {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+            transition: opacity 0.5s ease;
+        }
+
+        .healed .hint {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .message {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffe4e6;
+            text-shadow: 0 0 15px rgba(225, 29, 72, 0.8);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.3s;
+        }
+
+        .healed .message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* القلوب الصغيرة المتطايرة */
+        .floating-heart {
+            position: absolute;
+            bottom: 40%;
+            font-size: 1.5rem;
+            animation: floatUp 2.5s ease-out forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1;
             }
-            .hero-text {
-                padding-left: 0;
-                margin-top: 30px;
-            }
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-            nav {
-                display: none;
+            100% {
+                transform: translateY(-250px) scale(1.4);
+                opacity: 0;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- شريط التنقل -->
-    <header>
-        <div class="logo">سامح <span>احمد فتحي 
-    سعد
-        </span></div>
-        <nav>
-            <a href="#about">البطاقة التعريفية</a>
-            <a href="#career">المسيرة الكروية</a>
-            <a href="#skills">المميزات</a>
-        </nav>
-    </header>
+    <div class="container" onclick="healHeart()">
+        <div class="heart-wrapper">
+            <svg viewBox="0 0 220 200">
+                <!-- النصف الأيسر من القلب مع خط الكسر المتعرج -->
+                <path id="left-half" class="heart-half" d="M110,45 
+                    C110,45 95,15 60,15 
+                    C25,15 5,45 5,78 
+                    C5,125 55,155 110,190 
+                    L100,150 L118,125 L95,95 L112,70 Z" />
 
-    <!-- القسم الرئيسي -->
-    <section class="hero">
-        <div class="hero-text">
-            <div class="number-badge">رقم القميص #7</div>
-            <h1>اللاعب <span>سامح احمد فتحي سعد</span></h1>
-            <p>موهبة كروية شابة تبلغ من العمر 18 عاماً. يتميز بأنه <strong>لاعب تقيل في الملعب</strong> يفرض سيطرته وثقله الفني في كل مباراة يخوضها.</p>
-            <a href="#career" class="btn">استعرض المسيرة الكروية</a>
+                <!-- النصف الأيمن من القلب مع خط الكسر المطابق -->
+                <path id="right-half" class="heart-half" d="M110,45 
+                    L112,70 L95,95 L118,125 L100,150 L110,190 
+                    C165,155 215,125 215,78 
+                    C215,45 195,15 160,15 
+                    C125,15 110,45 110,45 Z" />
+            </svg>
         </div>
-        <div class="hero-image">
-            <!-- تأكد من وضع صورة اللاعب في نفس المجلد وتسميتها بالاسم التالي -->
-            <img src="5848438013732525179.jpg" alt="صورة اللاعب سامح احمد فتحب سعد">
-        </div>
-    </section>
 
-    <!-- قسم البطاقة التعريفية -->
-    <section id="about" class="section">
-        <h2 class="section-title">البطاقة التعريفية</h2>
-        <div class="stats-grid">
-            <div class="card">
-                <h3>18</h3>
-                <p>العمر (سنة)</p>
-            </div>
-            <div class="card">
-                <h3>7</h3>
-                <p>رقم القميص في الملعب</p>
-            </div>
-            <div class="card">
-                <h3>2</h3>
-                <p>الأندية والفرق التي لعب لها</p>
-            </div>
-        </div>
-    </section>
+        <p class="hint">اضغط على القلب لإصلاحه</p>
+        <div class="message">سامحيني ❤️</div>
+    </div>
 
-    <!-- قسم المسيرة الكروية -->
-    <section id="career" class="section">
-        <h2 class="section-title">المسيرة الكروية</h2>
-        <div class="clubs-container">
-            <div class="club-box">
-                <h4>بلدية الحجايزة</h4>
-                <p>أحد أهم المحطات في مسيرته الكروية، حيث أظهر قدراته الكبيرة وثباته في المستطيل الأخضر.</p>
-            </div>
-            <div class="club-box">
-                <h4>أبو قرميط</h4>
-                <p>تألق بقميص الفريق وترك بصمة واضحة بأدائه القوي وشخصيته القيادية داخل الملعب.</p>
-            </div>
-        </div>
-    </section>
+    <script>
+        let isHealed = false;
 
-    <!-- قسم المميزات -->
-    <section id="skills" class="section">
-        <h2 class="section-title">أسلوب اللعب والمميزات</h2>
-        <div class="feature-box">
-            <h3>"لاعب تقيل في الملعب"</h3>
-            <p>
-                يُعرف سامح احمد فتحي سعد بهدوئه وثقله الفني داخل أرضية الميدان؛ فهو يمتلك ثباتاً عالياً مع الكرة،
-                وقدرة على قراءة اللعب والتحكم في إيقاع المباراة تحت الضغط، مما يجعله ركيزة أساسية في أي فريق يشارك معه.
-            </p>
-        </div>
-    </section>
+        function healHeart() {
+            if (!isHealed) {
+                document.body.classList.add('healed');
+                isHealed = true;
+                spawnHearts();
+            } else {
+                // إذا تم الضغط مرة أخرى بعد الإصلاح تتطاير قلوب إضافية
+                spawnHearts();
+            }
+        }
 
-    <!-- التذييل -->
-    <footer>
-        <p>© 2026 جميع الحقوق محفوظة | الموقع الرسمي للاعب سامح احمد فتحي سعد (رقم 7)</p>
-    </footer>
+        function spawnHearts() {
+            const hearts = ['❤️', '💖', '💕', '💗'];
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 80 + 10 + 'vw';
+                heart.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }
+        }
+    </script>
 
 </body>
 </html>
