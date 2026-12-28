@@ -3,197 +3,501 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سامحيني</title>
+    <title>بوابة الألعاب | GameZone</title>
     <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #38bdf8;
+            --accent: #f43f5e;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            height: 100vh;
+            background-color: var(--bg-color);
+            color: var(--text);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+        }
+
+        /* الهيدر */
+        header {
+            background: rgba(30, 41, 59, 0.9);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            overflow: hidden;
-            color: #fff;
-            transition: background 1s ease;
+            border-bottom: 1px solid #334155;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        /* عند إصلاح القلب تتغير الخلفية للون دافئ */
-        body.healed {
-            background: linear-gradient(135deg, #2b102f, #5c1632);
-        }
-
-        .container {
-            text-align: center;
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
             cursor: pointer;
-            position: relative;
-            z-index: 10;
         }
 
-        .heart-wrapper {
-            position: relative;
-            width: 220px;
-            height: 200px;
-            margin: 0 auto 25px;
-            transition: transform 0.5s ease;
+        .logo span {
+            color: var(--accent);
         }
 
-        .heart-wrapper:hover {
-            transform: scale(1.05);
+        nav button {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--primary);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.95rem;
         }
 
-        /* نبض القلب بعد إصلاحه */
-        .healed .heart-wrapper {
-            animation: heartbeat 1.2s infinite ease-in-out;
+        nav button:hover {
+            background: var(--primary);
+            color: #0f172a;
+            font-weight: bold;
         }
 
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            25% { transform: scale(1.1); }
-            50% { transform: scale(1); }
-            75% { transform: scale(1.08); }
-        }
-
-        svg {
+        /* القسم الرئيسي */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
             width: 100%;
-            height: 100%;
-            overflow: visible;
         }
 
-        .heart-half {
-            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.8s ease;
-            fill: #64748b; /* لون القلب وهو مكسور */
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
         }
 
-        /* حالة الكسر: النصفان متباعدان ومائلان */
-        #left-half {
-            transform: translate(-18px, -8px) rotate(-12deg);
-            transform-origin: 110px 100px;
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
         }
 
-        #right-half {
-            transform: translate(18px, 8px) rotate(12deg);
-            transform-origin: 110px 100px;
-        }
-
-        /* حالة الإصلاح: النصفان يلتحمان ويتغير اللون للأحمر */
-        .healed #left-half,
-        .healed #right-half {
-            transform: translate(0, 0) rotate(0deg);
-            fill: #e11d48;
-            filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.7));
-        }
-
-        .hint {
+        .hero p {
+            color: var(--text-muted);
             font-size: 1.1rem;
-            color: #cbd5e1;
+        }
+
+        /* شبكة الألعاب */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #334155;
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .game-icon {
+            font-size: 3.5rem;
             margin-bottom: 15px;
-            transition: opacity 0.5s ease;
         }
 
-        .healed .hint {
-            opacity: 0;
-            pointer-events: none;
+        .game-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
         }
 
-        .message {
+        .game-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-play {
+            background: linear-gradient(45deg, var(--primary), #0284c7);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-play:hover {
+            opacity: 0.9;
+        }
+
+        /* منطقة اللعب */
+        .game-area {
+            display: none;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #334155;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .game-area.active {
+            display: block;
+        }
+
+        .game-area h2 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .status {
+            margin: 15px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 28px;
+        }
+
+        .btn-secondary {
+            background: #334155;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 5px 0;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        /* لعبة X و O */
+        .ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 90px);
+            gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .ttt-cell {
+            width: 90px;
+            height: 90px;
+            background: var(--bg-color);
+            border: 2px solid #334155;
+            border-radius: 12px;
             font-size: 2.5rem;
             font-weight: bold;
-            color: #ffe4e6;
-            text-shadow: 0 0 15px rgba(225, 29, 72, 0.8);
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.8s ease 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        .healed .message {
-            opacity: 1;
-            transform: translateY(0);
+        .ttt-cell:hover {
+            border-color: var(--primary);
         }
 
-        /* القلوب الصغيرة المتطايرة */
-        .floating-heart {
-            position: absolute;
-            bottom: 40%;
-            font-size: 1.5rem;
-            animation: floatUp 2.5s ease-out forwards;
-            pointer-events: none;
-            z-index: 1;
+        .ttt-cell.x { color: var(--primary); }
+        .ttt-cell.o { color: var(--accent); }
+
+        /* لعبة الذاكرة */
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 70px);
+            gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
         }
 
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(0.5);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-250px) scale(1.4);
-                opacity: 0;
-            }
+        .mem-card {
+            width: 70px;
+            height: 70px;
+            background: #334155;
+            border-radius: 10px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .mem-card.flipped {
+            background: var(--bg-color);
+            border: 2px solid var(--primary);
+        }
+
+        /* لعبة خمن الرقم */
+        .guess-input {
+            padding: 12px;
+            width: 150px;
+            border-radius: 8px;
+            border: 2px solid #334155;
+            background: var(--bg-color);
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            border-top: 1px solid #334155;
+            margin-top: 40px;
         }
     </style>
 </head>
 <body>
 
-    <div class="container" onclick="healHeart()">
-        <div class="heart-wrapper">
-            <svg viewBox="0 0 220 200">
-                <!-- النصف الأيسر من القلب مع خط الكسر المتعرج -->
-                <path id="left-half" class="heart-half" d="M110,45 
-                    C110,45 95,15 60,15 
-                    C25,15 5,45 5,78 
-                    C5,125 55,155 110,190 
-                    L100,150 L118,125 L95,95 L112,70 Z" />
+    <header>
+        <div class="logo" onclick="showMenu()">Game<span>Zone</span></div>
+        <nav>
+            <button onclick="showMenu()">الرئيسية</button>
+        </nav>
+    </header>
 
-                <!-- النصف الأيمن من القلب مع خط الكسر المطابق -->
-                <path id="right-half" class="heart-half" d="M110,45 
-                    L112,70 L95,95 L118,125 L100,150 L110,190 
-                    C165,155 215,125 215,78 
-                    C215,45 195,15 160,15 
-                    C125,15 110,45 110,45 Z" />
-            </svg>
+    <div class="container">
+        <!-- القائمة الرئيسية -->
+        <div id="main-menu">
+            <div class="hero">
+                <h1>مرحباً بك في بوابة الألعاب 🎮</h1>
+                <p>اختر لعبتك المفضلة واستمتع باللعب فوراً داخل المتصفح</p>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card" onclick="openGame('ttt-game')">
+                    <div class="game-icon">❌⭕</div>
+                    <h3>لعبة X و O</h3>
+                    <p>تحدَّ صديقك في اللعبة الكلاسيكية الشهيرة على نفس الجهاز.</p>
+                    <button class="btn-play">العب الآن</button>
+                </div>
+
+                <div class="game-card" onclick="openGame('memory-game')">
+                    <div class="game-icon">🧠</div>
+                    <h3>تطابق الذاكرة</h3>
+                    <p>اختبر قوة ذاكرتك واعثر على جميع الأزواج المتشابهة.</p>
+                    <button class="btn-play">العب الآن</button>
+                </div>
+
+                <div class="game-card" onclick="openGame('guess-game')">
+                    <div class="game-icon">🔢</div>
+                    <h3>خمّن الرقم</h3>
+                    <p>حاول معرفة الرقم السري بين 1 و 100 بأقل عدد محاولات.</p>
+                    <button class="btn-play">العب الآن</button>
+                </div>
+            </div>
         </div>
 
-        <p class="hint">اضغط على القلب لإصلاحه</p>
-        <div class="message">سامحيني ❤️</div>
+        <!-- 1. لعبة X و O -->
+        <div id="ttt-game" class="game-area">
+            <h2>لعبة X و O</h2>
+            <div class="status" id="ttt-status">دور اللاعب: X</div>
+            <div class="ttt-board" id="ttt-board"></div>
+            <button class="btn-secondary" onclick="initTTT()">إعادة اللعب</button>
+            <button class="btn-secondary" onclick="showMenu()">العودة للقائمة</button>
+        </div>
+
+        <!-- 2. لعبة الذاكرة -->
+        <div id="memory-game" class="game-area">
+            <h2>لعبة تطابق الذاكرة</h2>
+            <div class="status" id="mem-status">المحاولات: 0</div>
+            <div class="memory-board" id="mem-board"></div>
+            <button class="btn-secondary" onclick="initMemory()">إعادة اللعب</button>
+            <button class="btn-secondary" onclick="showMenu()">العودة للقائمة</button>
+        </div>
+
+        <!-- 3. لعبة خمن الرقم -->
+        <div id="guess-game" class="game-area">
+            <h2>لعبة خمّن الرقم (1 - 100)</h2>
+            <div class="status" id="guess-status">أدخل تخمينك الأول!</div>
+            <input type="number" id="guess-input" class="guess-input" min="1" max="100" placeholder="؟">
+            <br>
+            <button class="btn-play" style="width: 150px;" onclick="checkGuess()">تأكيد</button>
+            <br><br>
+            <button class="btn-secondary" onclick="initGuess()">رقم جديد</button>
+            <button class="btn-secondary" onclick="showMenu()">العودة للقائمة</button>
+        </div>
     </div>
 
-    <script>
-        let isHealed = false;
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026 GameZone
+    </footer>
 
-        function healHeart() {
-            if (!isHealed) {
-                document.body.classList.add('healed');
-                isHealed = true;
-                spawnHearts();
-            } else {
-                // إذا تم الضغط مرة أخرى بعد الإصلاح تتطاير قلوب إضافية
-                spawnHearts();
+    <script>
+        // التنقل بين القائمة والألعاب
+        function showMenu() {
+            document.getElementById('main-menu').style.display = 'block';
+            document.querySelectorAll('.game-area').forEach(el => el.classList.remove('active'));
+        }
+
+        function openGame(gameId) {
+            document.getElementById('main-menu').style.display = 'none';
+            document.querySelectorAll('.game-area').forEach(el => el.classList.remove('active'));
+            document.getElementById(gameId).classList.add('active');
+
+            if (gameId === 'ttt-game') initTTT();
+            if (gameId === 'memory-game') initMemory();
+            if (gameId === 'guess-game') initGuess();
+        }
+
+        // --- 1. منطق لعبة X و O ---
+        let tttState = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let tttActive = true;
+
+        function initTTT() {
+            tttState = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            tttActive = true;
+            document.getElementById('ttt-status').textContent = 'دور اللاعب: X';
+            const board = document.getElementById('ttt-board');
+            board.innerHTML = '';
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'ttt-cell';
+                cell.onclick = () => handleTTTClick(i, cell);
+                board.appendChild(cell);
             }
         }
 
-        function spawnHearts() {
-            const hearts = ['❤️', '💖', '💕', '💗'];
-            for (let i = 0; i < 15; i++) {
-                const heart = document.createElement('div');
-                heart.classList.add('floating-heart');
-                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
-                heart.style.left = Math.random() * 80 + 10 + 'vw';
-                heart.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
-                document.body.appendChild(heart);
+        function handleTTTClick(index, cell) {
+            if (tttState[index] !== '' || !tttActive) return;
+            tttState[index] = currentPlayer;
+            cell.textContent = currentPlayer;
+            cell.classList.add(currentPlayer.toLowerCase());
 
-                setTimeout(() => {
-                    heart.remove();
-                }, 3000);
+            const wins = [
+                [0,1,2],[3,4,5],[6,7,8],
+                [0,3,6],[1,4,7],[2,5,8],
+                [0,4,8],[2,4,6]
+            ];
+
+            if (wins.some(combo => combo.every(i => tttState[i] === currentPlayer))) {
+                document.getElementById('ttt-status').textContent = `🎉 فاز اللاعب ${currentPlayer}!`;
+                tttActive = false;
+                return;
+            }
+
+            if (!tttState.includes('')) {
+                document.getElementById('ttt-status').textContent = '🤝 تعادل!';
+                tttActive = false;
+                return;
+            }
+
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            document.getElementById('ttt-status').textContent = `دور اللاعب: ${currentPlayer}`;
+        }
+
+        // --- 2. منطق لعبة الذاكرة ---
+        const emojis = ['🚀', '🎮', '⚽', '🎧', '🌟', '🔥', '💎', '🎯'];
+        let memCards = [];
+        let flippedCards = [];
+        let matchedCount = 0;
+        let moves = 0;
+        let lockBoard = false;
+
+        function initMemory() {
+            const board = document.getElementById('mem-board');
+            board.innerHTML = '';
+            flippedCards = [];
+            matchedCount = 0;
+            moves = 0;
+            lockBoard = false;
+            document.getElementById('mem-status').textContent = 'المحاولات: 0';
+
+            memCards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+            memCards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'mem-card';
+                card.dataset.emoji = emoji;
+                card.textContent = '❓';
+                card.onclick = () => flipCard(card);
+                board.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (lockBoard || card.classList.contains('flipped')) return;
+            card.classList.add('flipped');
+            card.textContent = card.dataset.emoji;
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('mem-status').textContent = `المحاولات: ${moves}`;
+                const [c1, c2] = flippedCards;
+                if (c1.dataset.emoji === c2.dataset.emoji) {
+                    matchedCount += 2;
+                    flippedCards = [];
+                    if (matchedCount === memCards.length) {
+                        document.getElementById('mem-status').textContent = `🎉 مبروك! أنهيتها في ${moves} محاولة`;
+                    }
+                } else {
+                    lockBoard = true;
+                    setTimeout(() => {
+                        c1.classList.remove('flipped');
+                        c2.classList.remove('flipped');
+                        c1.textContent = '❓';
+                        c2.textContent = '❓';
+                        flippedCards = [];
+                        lockBoard = false;
+                    }, 700);
+                }
+            }
+        }
+
+        // --- 3. منطق لعبة خمن الرقم ---
+        let secretNumber = 0;
+        let attempts = 0;
+
+        function initGuess() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            document.getElementById('guess-status').textContent = 'أدخل تخمينك الأول!';
+            document.getElementById('guess-input').value = '';
+        }
+
+        function checkGuess() {
+            const val = parseInt(document.getElementById('guess-input').value);
+            const status = document.getElementById('guess-status');
+            if (isNaN(val) || val < 1 || val > 100) {
+                status.textContent = 'الرجاء إدخال رقم بين 1 و 100';
+                return;
+            }
+            attempts++;
+            if (val === secretNumber) {
+                status.textContent = `🎉 إجابة صحيحة! الرقم هو ${secretNumber} (المحاولات: ${attempts})`;
+            } else if (val < secretNumber) {
+                status.textContent = '⬆️ الرقم السري أكبر من ذلك!';
+            } else {
+                status.textContent = '⬇️ الرقم السري أصغر من ذلك!';
             }
         }
     </script>
-
 </body>
 </html>
